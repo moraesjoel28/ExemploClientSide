@@ -1,2 +1,2 @@
 # ExemploClientSide
-Exemplo - Client Side
+Executar arquivo no navegador.
