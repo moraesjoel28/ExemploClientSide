@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Contador de Dias</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+    }
+    #contagem {
+      font-size: 1.5rem;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Contador de data</h1>
+  <input type="date" id="dataAlvo" />
+  <button id="startBtn">Iniciar</button>
+  <div id="contagem">Insira uma data e selecione “Iniciar" </div>
+
+  <script>
+    document.getElementById('startBtn').addEventListener('click', () => {
+      const entrada = document.getElementById('dataAlvo').value;
+      const dataFinal = new Date(entrada);
+      if (isNaN(dataFinal)) {
+        document.getElementById('contagem').innerText = 'Data inválida.';
+        return;
+      }
+
+      function atualizaContagem() {
+        const dataAtual = new Date();
+        const diferencaDatas = dataFinal - dataAtual;
+        const dias = Math.floor(diferencaDatas / (1000 * 60 * 60 * 24));
+        const horas = Math.floor((diferencaDatas % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutos = Math.floor((diferencaDatas % (1000 * 60 * 60)) / (1000 * 60));
+        const segundos = Math.floor((diferencaDatas % (1000 * 60)) / 1000);
+
+        document.getElementById('contagem').innerText =
+          `${dias} dias, ${horas}h ${minutos}m ${segundos}s`;
+      }
+
+      atualizaContagem();
+      const intervalo = setInterval(atualizaContagem, 1000);
+    });
+  </script>
+</body>
+</html>
